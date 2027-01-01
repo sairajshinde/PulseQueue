@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "dist/pulsequeue-frontend/browser",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

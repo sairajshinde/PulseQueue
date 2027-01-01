@@ -1,5 +1,5 @@
-export type UserRole = "admin" | "operator" | "viewer";
-export type JobStatus = "queued" | "active" | "delayed" | "completed" | "failed" | "dlq";
+export type UserRole = 'admin' | 'operator' | 'viewer';
+export type JobStatus = 'queued' | 'active' | 'delayed' | 'completed' | 'failed' | 'dlq';
 
 export interface ApiResponse<T> {
   success: boolean;
@@ -107,4 +107,3 @@ export interface MetricsOverview {
   queueBreakdown: Array<{ queueName: string; total: number; completed: number; dlq: number }>;
   throughput: Array<{ label: string; completed: number; failed: number }>;
 }
-

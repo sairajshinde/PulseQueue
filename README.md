@@ -1,13 +1,13 @@
 # PulseQueue — Job Queue & Webhook Reliability Platform
 
-A full-stack background job orchestration and webhook delivery console built with **React 19 + TypeScript (Vite, Tailwind CSS v4)** and **Node.js + Express + TypeScript (Mongoose, MongoDB, Redis)**.
+A full-stack background job orchestration and webhook delivery console built with **Angular 22 + TypeScript (Signals, Tailwind CSS v4)** and **Node.js + Express + TypeScript (Mongoose, MongoDB, Redis)**.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     User["Operator / Admin / Viewer"]
-    FE["Frontend (React 19 + TypeScript + Vite)"]
+    FE["Frontend (Angular 22 + TypeScript + Signals)"]
     API["Backend API (Express + TypeScript)"]
     Worker["Background Polling Worker"]
     DB[("MongoDB 7 / Atlas")]
@@ -78,5 +78,5 @@ npm run dev   # http://localhost:5173
 | `CORS_ORIGIN` | Allowed frontend origin(s) | `https://pulsequeue.vercel.app` |
 | `COOKIE_SECURE` | HTTPS-only refresh cookie | `true` in production |
 | `WORKER_ENABLED` | Toggle background worker loop | `true` |
-| `VITE_API_URL` | Frontend API base URL | `https://api.pulsequeue.onrender.com/api` |
+| `NG_APP_API_URL` (or `VITE_API_URL`) | Frontend API base URL | `https://api.pulsequeue.onrender.com/api` |
 
