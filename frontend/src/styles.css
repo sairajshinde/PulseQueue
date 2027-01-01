@@ -1,2 +1,72 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Warm Espresso / Coffee / Patisserie Palette
+ * Core tokens: #4F1904, #762C0A, #A75A38, #F0E8DA, #E7B97F
+ */
+@theme {
+  --color-white: #fbf7ef;
+
+  --color-slate-50: #f0e8da;
+  --color-slate-100: #eadec9;
+  --color-slate-200: #dfd0b6;
+  --color-slate-300: #e7b97f;
+  --color-slate-400: #c99768;
+  --color-slate-500: #874728;
+  --color-slate-600: #762c0a;
+  --color-slate-700: #602207;
+  --color-slate-800: #4f1904;
+  --color-slate-900: #331103;
+  --color-slate-950: #1f0a03;
+
+  --color-emerald-50: #f0e8da;
+  --color-emerald-100: #ebd4b0;
+  --color-emerald-200: #e7c28f;
+  --color-emerald-300: #e7b97f;
+  --color-emerald-400: #dca664;
+  --color-emerald-500: #e7b97f;
+  --color-emerald-600: #762c0a;
+  --color-emerald-700: #4f1904;
+  --color-emerald-800: #4f1904;
+  --color-emerald-900: #3b1303;
+  --color-emerald-950: #4f1904;
+
+  --color-cyan-100: #f0e8da;
+  --color-cyan-300: #e7b97f;
+  --color-cyan-400: #e7b97f;
+  --color-cyan-500: #a75a38;
+  --color-cyan-600: #a75a38;
+  --color-cyan-800: #4f1904;
+  --color-cyan-900: #4f1904;
+
+  --color-amber-100: #ebd4b0;
+  --color-amber-300: #e7b97f;
+  --color-amber-400: #e7b97f;
+  --color-amber-500: #a75a38;
+  --color-amber-600: #762c0a;
+  --color-amber-800: #4f1904;
+  --color-amber-900: #4f1904;
+
+  --color-rose-50: #f4e6de;
+  --color-rose-100: #ebd1c4;
+  --color-rose-200: #d9b09b;
+  --color-rose-300: #d49679;
+  --color-rose-400: #c47652;
+  --color-rose-500: #a75a38;
+  --color-rose-600: #762c0a;
+  --color-rose-700: #4f1904;
+  --color-rose-800: #4f1904;
+  --color-rose-900: #3b1303;
+  --color-rose-950: #2b0d02;
+}
+
+@layer base {
+  body {
+    background-color: #f0e8da;
+    color: #4f1904;
+  }
+  html.dark body {
+    background-color: #1f0a03;
+    color: #f0e8da;
+  }
+}
