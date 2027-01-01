@@ -7,12 +7,14 @@ import { jobService, metricsService, queueService, webhookService } from "../ser
 import type { JobStatus } from "../models/job.model";
 
 const REFRESH_COOKIE = "pulsequeue_refresh_token";
+const COOKIE_SAMESITE = (process.env.COOKIE_SAMESITE as "lax" | "none" | "strict") || "lax";
+const COOKIE_SECURE_FLAG = COOKIE_SAMESITE === "none" || env.COOKIE_SECURE || env.NODE_ENV === "production";
 
 function setRefreshCookie(res: Response, token: string, expiresAt: Date) {
   res.cookie(REFRESH_COOKIE, token, {
     httpOnly: true,
-    secure: env.COOKIE_SECURE || env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: COOKIE_SECURE_FLAG,
+    sameSite: COOKIE_SAMESITE,
     path: "/api/auth",
     expires: expiresAt,
   });
@@ -21,8 +23,8 @@ function setRefreshCookie(res: Response, token: string, expiresAt: Date) {
 function clearRefreshCookie(res: Response) {
   res.clearCookie(REFRESH_COOKIE, {
     httpOnly: true,
-    secure: env.COOKIE_SECURE || env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: COOKIE_SECURE_FLAG,
+    sameSite: COOKIE_SAMESITE,
     path: "/api/auth",
   });
 }
