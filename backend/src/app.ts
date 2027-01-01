@@ -68,12 +68,12 @@ async function ensureConnected(): Promise<void> {
   }
   return initPromise;
 }
-serverlessApp.use((_req, _res, next) => {
+serverlessApp.use((req, _res, next) => {
   ensureConnected()
     .then(() => next())
     .catch((err) => {
-      // Allow /api/health to report degraded DB status cleanly
-      if (_req.path === "/api/health") return next();
+      // Allow /api/health and Swagger docs to respond without DB
+      if (req.path === "/api/health" || req.path.startsWith("/api-docs")) return next();
       return next(err);
     });
 });
