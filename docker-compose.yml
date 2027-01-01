@@ -1,0 +1,54 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: pulsequeue-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - pulsequeue_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: pulsequeue-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pulsequeue-backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CORS_ORIGIN: http://localhost:5173
+      MONGO_URI: mongodb://mongo:27017/pulsequeue
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: change-me-access-secret-at-least-32-chars
+      JWT_REFRESH_SECRET: change-me-refresh-secret-at-least-32-chars
+      COOKIE_SECURE: "false"
+      WORKER_ENABLED: "true"
+    ports:
+      - "4000:4000"
+
+volumes:
+  pulsequeue_mongo_data:
+

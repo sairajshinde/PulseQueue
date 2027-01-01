@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.angular/
+.expo/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs & misc
+*.log
+*.tsbuildinfo
+.vscode/
+.DS_Store
+
