@@ -52,3 +52,31 @@ export function createApp() {
   return app;
 }
 
+const serverlessApp = express();
+let initPromise: Promise<void> | null = null;
+async function ensureConnected(): Promise<void> {
+  if (!initPromise) {
+    initPromise = (async () => {
+      const { connectDB } = await import("./config/db");
+      const { connectRedis } = await import("./config/redis");
+      await connectDB();
+      await connectRedis();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+serverlessApp.use((_req, _res, next) => {
+  ensureConnected()
+    .then(() => next())
+    .catch((err) => {
+      // Allow /api/health to report degraded DB status cleanly
+      if (_req.path === "/api/health") return next();
+      return next(err);
+    });
+});
+serverlessApp.use(createApp());
+export default serverlessApp;
+
